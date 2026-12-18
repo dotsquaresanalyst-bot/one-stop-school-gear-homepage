@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Stop Schoolgear | School uniform, Chelmsford</title>
+<meta name="description" content="School uniform for 50+ schools and clubs across Essex, embroidered in-house at our Chelmsford shop since 2008. Find your school, order online, click and collect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --magenta:#bb2266; --magenta-d:#951a51; --magenta-l:#d63a7f;
+  --orange:#f46e43; --orange-l:#ff9a6b;
+  --ink:#2b1620; --ink-2:#5b4652; --muted:#8a7681;
+  --body:#22111a; --paper:#ffffff; --card:#f5f0f2; --blush:#fcecf2; --line:#eadfe4;
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --wrap:1360px; --gut:clamp(16px,3vw,40px);
+  --display:"Outfit",system-ui,sans-serif; --text:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--body);color:var(--ink);font:400 16px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- announcement ---------- */
+.announce{color:#f3dfe8;font-size:13.5px}
+.announce__bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:44px}
+.announce__social{display:flex;gap:14px}
+.announce__social a{opacity:.75;transition:opacity .2s}
+.announce__social a:hover{opacity:1}
+.announce__social svg{width:17px;height:17px}
+.announce__msg{display:flex;align-items:center;gap:14px}
+.announce__msg button{opacity:.6;padding:4px;display:grid}
+.announce__msg button:hover{opacity:1}
+.announce__msg svg{width:16px;height:16px}
+.announce__text{min-width:360px;text-align:center;font-weight:500}
+.announce__text b{color:var(--orange-l);font-weight:700}
+.announce__right{justify-self:end;display:flex;gap:6px;align-items:center;font-weight:500}
+.announce__right svg{width:16px;height:16px}
+
+/* ---------- page shell ---------- */
+.page{background:var(--paper);border-radius:var(--r-lg);margin:0 10px;overflow:clip}
+
+/* ---------- header ---------- */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.header.is-stuck{border-color:var(--line)}
+.header__bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;gap:24px}
+.logo img{height:58px;width:auto}
+.nav{display:flex;gap:4px}
+.nav a{font:600 15px/1 var(--display);padding:11px 16px;border-radius:999px;transition:background .2s,color .2s;letter-spacing:.01em}
+.nav a:hover{background:var(--blush);color:var(--magenta)}
+.nav a.is-hot{color:var(--magenta)}
+.header__icons{justify-self:end;display:flex;gap:4px;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s;position:relative}
+.icon-btn:hover{background:var(--blush)}
+.basket-count{position:absolute;top:5px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--magenta);color:#fff;font:700 11px/18px var(--text);text-align:center;padding:0 4px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.basket-count.bump{transform:scale(1.35)}
+.menu-btn{display:none}
+
+/* ---------- hero ---------- */
+.hero{padding:6px 0 0}
+.hero__frame{position:relative;border-radius:var(--r-lg);background:var(--magenta);color:#fff;isolation:isolate;height:clamp(640px,calc(100vh - 150px),760px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:minmax(0,1fr)}
+.hero__frame::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:
+  radial-gradient(60% 75% at 100% 100%,rgba(244,110,67,.85),transparent 62%),
+  radial-gradient(50% 60% at 0% 0%,rgba(149,26,81,.9),transparent 70%)}
+.hero__clip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:-1;pointer-events:none}
+.hero__side{position:relative;overflow:hidden;min-height:0;border-radius:0 var(--r-lg) var(--r-lg) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 90px);mask-image:linear-gradient(90deg,transparent,#000 90px)}
+.hero__ghost{position:absolute;left:-1.5vw;bottom:-6.4vw;font:900 clamp(120px,19vw,300px)/.8 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);white-space:nowrap;text-transform:uppercase;pointer-events:none}
+.hero__copy{padding:clamp(36px,5vw,72px) clamp(36px,5vw,72px) 96px;display:flex;flex-direction:column;justify-content:center;gap:26px;position:relative;z-index:6}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:8px 16px 8px 8px;border-radius:999px;font:600 13.5px/1 var(--display);letter-spacing:.02em}
+.eyebrow i{width:24px;height:24px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-style:normal}
+.eyebrow i svg{width:14px;height:14px;stroke-width:2.4}
+.hero h1{font:800 clamp(46px,6.1vw,92px)/.92 var(--display);letter-spacing:-.035em;text-transform:uppercase;max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--ink);background:#fff;border-radius:.16em;padding:0 .14em;display:inline-block;transform:rotate(-2deg);margin:.04em 0}
+.hero__lede{font-size:18px;line-height:1.55;max-width:46ch;color:#fde7f0}
+
+.finder{position:relative;max-width:580px}
+.finder__box{display:flex;align-items:center;background:#fff;border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 18px 40px -16px rgba(43,22,32,.55);color:var(--ink)}
+.finder__box svg.i{color:var(--magenta);width:24px;height:24px}
+.finder__box input{flex:1;min-width:0;border:0;outline:0;background:none;padding:14px 14px;font-size:17px}
+.finder__box input::placeholder{color:#9b8892}
+.finder__box button{background:var(--ink);color:#fff;font:700 15px/1 var(--display);padding:17px 26px;border-radius:999px;display:flex;gap:8px;align-items:center;transition:background .2s,transform .15s}
+.finder__box button:hover{background:var(--orange)}
+.finder__box button:active{transform:scale(.97)}
+.finder__box:focus-within{box-shadow:0 0 0 4px rgba(244,110,67,.6),0 18px 40px -16px rgba(43,22,32,.55)}
+.finder__list{position:absolute;left:0;right:0;top:calc(100% + 10px);background:#fff;color:var(--ink);border-radius:var(--r-md);padding:8px;list-style:none;box-shadow:0 28px 60px -20px rgba(43,22,32,.6);z-index:20;display:none;max-height:380px;overflow:auto}
+.finder.is-open .finder__list{display:block}
+.finder__list a{display:flex;align-items:center;gap:14px;padding:9px 12px;border-radius:12px;font-weight:500}
+.finder__list a:hover,.finder__list a.is-active{background:var(--blush)}
+.finder__list a .thumb{width:54px;height:30px;border-radius:7px;object-fit:cover;flex:none;background:var(--card)}
+.finder__list a .thumb--none{display:grid;place-items:center;font:800 13px/1 var(--display);color:var(--magenta);width:54px;height:30px;border-radius:7px;background:var(--blush);flex:none}
+.finder__list a span.go{margin-left:auto;color:var(--magenta);font-size:13px;font-weight:700;opacity:0;transition:opacity .15s}
+.finder__list a:hover span.go,.finder__list a.is-active span.go{opacity:1}
+.finder__list mark{background:none;color:var(--magenta);font-weight:700}
+.finder__empty{padding:14px 12px;color:var(--ink-2);font-size:15px}
+.finder__empty a{color:var(--magenta);font-weight:700;display:inline;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.chips span{opacity:.8;margin-right:4px}
+.chips a{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-weight:500;transition:background .2s,color .2s}
+.chips a:hover{background:#fff;color:var(--magenta)}
+
+.hero__wall{position:relative;overflow:hidden;min-height:0;height:calc(100% + 80px);align-self:start;display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 clamp(20px,3vw,44px) 0 0;transform:rotate(4deg) scale(1.12);transform-origin:center;margin:-40px 0}
+.hero__wall::after{content:"";position:absolute;inset:0;pointer-events:none}
+.col{display:flex;flex-direction:column;gap:14px;animation:up 46s linear infinite}
+.col:nth-child(2){animation-name:down;animation-duration:54s}
+.col:nth-child(3){animation-duration:40s}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.hero__wall:hover .col{animation-play-state:paused}
+.badge{display:block;background:#fff;border-radius:var(--r-md);padding:8px 8px 12px;box-shadow:0 14px 30px -18px rgba(43,22,32,.7);color:var(--ink);transition:transform .25s}
+.badge:hover{transform:translateY(-3px)}
+.badge img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:13px}
+.badge b{display:block;font:600 13px/1.25 var(--display);padding:9px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge--line{padding:0;background:#fff;overflow:hidden}
+.badge--line img{aspect-ratio:auto;border-radius:0;object-fit:contain}
+.badge--stat{background:var(--orange);color:#fff;padding:20px 16px;text-align:left}
+.badge--stat strong{display:block;font:800 44px/1 var(--display);letter-spacing:-.03em}
+.badge--stat b{padding:6px 0 0;white-space:normal;font-size:14px}
+.badge--ink{background:var(--ink);color:#fff}
+.hero__wall-fade{position:absolute;z-index:2;left:0;right:0;pointer-events:none;height:120px}
+
+.hero__foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;padding:0 clamp(36px,5vw,72px) 30px;pointer-events:none}
+.hero__trust{display:flex;gap:26px;font:600 14px/1.2 var(--display);color:#fff;pointer-events:auto}
+.hero__trust span{display:flex;gap:8px;align-items:center}
+.hero__trust svg{width:18px;height:18px;color:var(--orange-l)}
+
+/* ---------- section scaffolding ---------- */
+.sec{padding:clamp(64px,8vw,112px) 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
+.sec-head h2,.h2{font:800 clamp(34px,4.2vw,58px)/.98 var(--display);letter-spacing:-.03em}
+.sec-head p{color:var(--ink-2);max-width:48ch;margin-top:12px}
+.kicker{display:inline-block;font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);margin-bottom:14px}
+.link-arrow{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--display);white-space:nowrap}
+.link-arrow i{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .2s,color .2s,transform .2s}
+.link-arrow:hover i{background:var(--ink);color:#fff;transform:rotate(-45deg)}
+.link-arrow svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font:700 15px/1 var(--display);padding:17px 28px;transition:background .2s,color .2s,transform .15s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn--outline{border:1.5px solid var(--ink)}
+.btn--outline:hover{background:var(--ink);color:#fff}
+.btn--white{background:#fff;color:var(--ink)}
+.btn--white:hover{background:var(--ink);color:#fff}
+.btn--ink{background:var(--ink);color:#fff}
+.btn--ink:hover{background:var(--magenta)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- categories ---------- */
+.cats{display:grid;grid-template-columns:1.15fr repeat(5,1fr);gap:14px}
+.cat{position:relative;border-radius:var(--r-md);background:var(--card);padding:18px;display:flex;flex-direction:column;min-height:400px;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cat:hover{transform:translateY(-4px)}
+.cat__media{height:210px;flex:none;display:grid;place-items:center;margin:34px 0 auto;min-height:0}
+.cat__media img{max-height:200px;width:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cat:hover .cat__media img{transform:scale(1.06)}
+.cat__media img.cover{width:100%;max-height:none;aspect-ratio:2/1;object-fit:cover;border-radius:12px;mix-blend-mode:normal}
+.cat__media + h3{margin-top:20px}
+.cat h3{font:700 20px/1.1 var(--display);letter-spacing:-.01em;display:flex;align-items:flex-start;gap:4px}
+.cat h3 sup{font:600 12px/1 var(--text);color:var(--magenta);margin-top:2px}
+.cat p{font-size:14px;color:var(--ink-2);line-height:1.45;margin-top:8px}
+.cat__arrow{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:background .2s,color .2s,transform .3s}
+.cat__arrow svg{width:17px;height:17px}
+.cat:hover .cat__arrow{background:var(--magenta);color:#fff;transform:rotate(-45deg)}
+.cat--dark{background:var(--ink);color:#fff}
+.cat--dark p{color:#d9c6cf}
+.cat--dark h3{font-size:28px;line-height:1}
+.cat--dark h3 sup{color:var(--orange-l)}
+.cat--dark .cat__arrow{background:var(--orange);color:#fff}
+.mini-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;transform:rotate(-4deg)}
+.mini-wall img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:7px}
+
+/* ---------- rich text ---------- */
+.story{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.story h2{font:800 clamp(38px,5vw,72px)/.98 var(--display);letter-spacing:-.035em}
+.story h2 u{text-decoration:none;position:relative;white-space:nowrap;color:var(--magenta)}
+.story h2 u svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em;stroke:var(--orange);stroke-width:7;fill:none;stroke-linecap:round}
+.story__body{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.story__body p{font-size:18px;color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.fact{border-top:1.5px solid var(--ink);padding-top:16px}
+.fact strong{display:block;font:800 clamp(38px,4vw,56px)/1 var(--display);letter-spacing:-.03em;color:var(--magenta)}
+.fact span{display:block;margin-top:6px;color:var(--ink-2);font-size:15px}
+
+/* ---------- banner ---------- */
+.banner{position:relative;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(180deg,#fff4ef 0%,#fde3ec 100%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(48px,6vw,80px) var(--gut) clamp(28px,3vw,44px);isolation:isolate}
+.banner::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(50% 50% at 50% 50%,rgba(244,110,67,.35),transparent 70%);z-index:-1}
+.banner .kicker{color:var(--orange)}
+.banner h2{font:800 clamp(40px,5.6vw,84px)/.95 var(--display);letter-spacing:-.04em;text-transform:uppercase;max-width:14ch}
+.banner p{margin:18px auto 28px;max-width:52ch;font-size:18px;color:var(--ink-2)}
+.banner__img{height:auto;margin-top:clamp(36px,4vw,56px);width:min(1180px,100%);mix-blend-mode:multiply}
+.banner__tag{position:absolute;background:#fff;border-radius:999px;padding:10px 16px 10px 10px;display:flex;align-items:center;gap:10px;font:600 14px/1 var(--display);box-shadow:0 14px 34px -14px rgba(43,22,32,.45)}
+.banner__tag i{width:28px;height:28px;border-radius:50%;background:var(--magenta);color:#fff;display:grid;place-items:center;font-style:normal}
+.banner__tag i svg{width:15px;height:15px;stroke-width:2.4}
+.banner__tag--a{left:6%;bottom:30%}
+.banner__tag--b{right:6%;bottom:36%}
+
+/* ---------- products ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line);border-radius:999px;padding:12px 20px;font:600 15px/1 var(--display);transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px}
+.grid[hidden]{display:none}
+.prod{display:flex;flex-direction:column}
+.prod__media{position:relative;background:var(--card);border-radius:var(--r-md);aspect-ratio:1/1.08;display:grid;place-items:center;overflow:hidden}
+.prod__img{display:grid;place-items:center;width:100%;height:100%}
+.prod__media img{width:76%;height:76%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.prod__media img.full{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.prod:hover .prod__media img{transform:scale(1.05)}
+.prod__flag{position:absolute;top:14px;left:14px;background:#fff;border-radius:999px;padding:6px 11px;font:700 12px/1 var(--display);letter-spacing:.02em;display:flex;gap:6px;align-items:center}
+.prod__flag i{width:7px;height:7px;border-radius:50%;background:var(--magenta)}
+.prod__flag--orange i{background:var(--orange)}
+.prod__add{position:absolute;right:14px;bottom:14px;height:44px;min-width:44px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:0;padding:0 12px;font:700 14px/1 var(--display);transform:translateY(8px);opacity:0;transition:opacity .25s,transform .25s,background .2s}
+.prod__add span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s,margin .3s}
+.prod:hover .prod__add,.prod__add:focus-visible{opacity:1;transform:none}
+.prod__add:hover span,.prod__add:focus-visible span{max-width:90px;margin-left:6px}
+.prod__add:hover{background:var(--magenta)}
+.prod__add.is-added{background:var(--orange)}
+.prod__add svg{width:19px;height:19px}
+.prod__meta{padding:16px 4px 0;display:flex;flex-direction:column;gap:4px}
+.prod__vendor{font:600 12px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.prod__title{font:600 17px/1.25 var(--display)}
+.prod__row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.prod__price{font:700 17px/1 var(--display);color:var(--magenta)}
+.prod__price small{font:500 13px/1 var(--text);color:var(--muted);margin-right:4px}
+.swatches{display:flex;gap:5px}
+.swatches i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.grid-foot{display:flex;justify-content:center;margin-top:44px}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;padding:clamp(64px,8vw,112px) 0 0;user-select:none}
+.marquee__track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.marquee__track span{font:900 clamp(64px,9vw,148px)/1 var(--display);letter-spacing:-.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px var(--ink);padding-right:.35em;display:flex;align-items:center;gap:.35em;white-space:nowrap}
+.marquee__track span b{color:var(--magenta);-webkit-text-stroke:0;font-size:.55em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- reviews ---------- */
+.reviews{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.review{background:var(--card);border-radius:var(--r-md);padding:30px;display:flex;flex-direction:column;gap:22px;min-height:320px}
+.review--magenta{background:var(--magenta);color:#fff}
+.review--magenta .review__who span{color:#fbd3e3}
+.stars{display:flex;gap:3px;color:var(--orange)}
+.review--magenta .stars{color:#ffd0bd}
+.stars svg{width:19px;height:19px;fill:currentColor;stroke:none}
+.review blockquote{font:500 21px/1.38 var(--display);letter-spacing:-.01em;flex:1}
+.review__who{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(43,22,32,.12);padding-top:18px}
+.review--magenta .review__who{border-color:rgba(255,255,255,.25)}
+.review__who i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 16px/1 var(--display);color:var(--magenta);font-style:normal;flex:none}
+.review__who b{display:block;font:700 15px/1.2 var(--display)}
+.review__who span{font-size:13.5px;color:var(--muted)}
+.sample-note{display:inline-flex;gap:8px;align-items:center;background:#fff6d6;color:#6b5000;border:1px dashed #d9b84a;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;margin-top:14px}
+.sample-note svg{width:15px;height:15px}
+
+/* ---------- badge band ---------- */
+.band-zone{position:relative;height:250px;margin-top:clamp(64px,8vw,112px);overflow:hidden}
+.band{position:absolute;left:-5%;right:-5%;top:50%;padding:16px 0;overflow:hidden}
+.band--a{background:var(--orange);transform:translateY(-50%) rotate(-3.5deg);z-index:2}
+.band--b{background:var(--ink);transform:translateY(-50%) rotate(3deg)}
+.band__track{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
+.band--b .band__track{animation-direction:reverse;animation-duration:70s}
+.band__item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:6px 20px 6px 6px;font:700 15px/1 var(--display);white-space:nowrap}
+.band__item img{width:66px;height:34px;object-fit:cover;border-radius:999px}
+.band--b .band__item{background:transparent;color:#fff;font-size:26px;font-weight:800;padding:8px 6px;gap:18px;letter-spacing:-.01em;text-transform:uppercase}
+.band--b .band__item svg{width:22px;height:22px;color:var(--orange)}
+
+/* ---------- faq ---------- */
+.faq{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(32px,6vw,96px);align-items:start}
+.faq__side{position:sticky;top:110px;display:flex;flex-direction:column;gap:22px}
+.faq__side p{color:var(--ink-2);font-size:17px;max-width:40ch}
+.visit{display:grid;grid-template-columns:132px 1fr;gap:18px;background:var(--card);border-radius:var(--r-md);padding:14px;align-items:center}
+.visit img{width:132px;height:132px;object-fit:cover;border-radius:12px}
+.visit b{display:block;font:700 18px/1.2 var(--display)}
+.visit span{display:block;font-size:14px;color:var(--ink-2);line-height:1.5;margin-top:4px}
+.visit a{color:var(--magenta);font-weight:700}
+.acc{border-top:1.5px solid var(--ink)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:600 clamp(18px,1.6vw,21px)/1.3 var(--display);cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none;transition:transform .3s,background .2s,color .2s}
+.acc summary i svg{width:16px;height:16px;stroke-width:2.2}
+.acc summary:hover i{background:var(--blush);color:var(--magenta)}
+.acc details[open] summary i{transform:rotate(45deg);background:var(--magenta);color:#fff}
+.acc__body{padding:0 64px 26px 0;color:var(--ink-2);font-size:16.5px}
+.acc__body a{color:var(--magenta);font-weight:700}
+
+/* ---------- trust row ---------- */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(40px,5vw,64px)}
+.trust__item{display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:var(--r-md);border:1px solid var(--line)}
+.trust__item i{width:52px;height:52px;border-radius:16px;background:var(--blush);color:var(--magenta);display:grid;place-items:center;flex:none}
+.trust__item i svg{width:26px;height:26px}
+.trust__item b{display:block;font:700 17px/1.2 var(--display)}
+.trust__item span{display:block;font-size:14px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+
+/* ---------- footer ---------- */
+.footer{color:#f3e4ea;padding:clamp(56px,7vw,96px) 0 28px}
+.news{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,5vw,80px);align-items:end;padding-bottom:clamp(48px,6vw,80px);border-bottom:1px solid rgba(255,255,255,.12)}
+.news h2{font:800 clamp(40px,5.4vw,80px)/.95 var(--display);letter-spacing:-.04em;color:#fff}
+.news h2 span{color:var(--orange)}
+.news p{color:#cdb5c1;margin-bottom:22px;font-size:17px}
+.news form{display:flex;align-items:center;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:10px;transition:border-color .2s}
+.news form:focus-within{border-color:var(--orange)}
+.news input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:20px;padding:12px 0;color:#fff}
+.news input::placeholder{color:#9d8691}
+.news form button{width:58px;height:58px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;transition:background .2s,transform .2s}
+.news form button:hover{background:var(--magenta);transform:rotate(-45deg)}
+.news form button svg{width:22px;height:22px}
+.news small{display:block;color:#9d8691;font-size:13px;margin-top:14px}
+.news__ok{display:none;color:#fff;font:600 18px/1.4 var(--display);padding:18px 0}
+.news.is-done form{display:none}
+.news.is-done .news__ok{display:block}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:clamp(40px,5vw,64px) 0}
+.foot-grid h3{font:700 14px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#9d8691;margin-bottom:18px}
+.foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-grid a{transition:color .2s}
+.foot-grid a:hover{color:var(--orange-l)}
+.foot-big{font:800 clamp(28px,2.8vw,40px)/1.1 var(--display);letter-spacing:-.02em;color:#fff;display:block}
+.foot-mail{font:600 18px/1.4 var(--display);color:var(--orange-l);display:block;margin-top:8px}
+.foot-addr{color:#cdb5c1;margin-top:18px;font-size:15px}
+.foot-logo{background:#fff;border-radius:18px;padding:10px 14px;display:inline-block;margin-bottom:22px}
+.foot-logo img{height:52px;width:auto}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;font-size:13.5px;color:#9d8691}
+.foot-bottom div{display:flex;gap:18px}
+
+/* ---------- mobile drawer ---------- */
+.drawer{position:fixed;inset:0;z-index:100;pointer-events:none}
+.drawer__scrim{position:absolute;inset:0;background:rgba(34,17,26,.5);opacity:0;transition:opacity .3s}
+.drawer__panel{position:absolute;top:10px;bottom:10px;left:10px;width:min(360px,calc(100% - 20px));background:#fff;border-radius:var(--r-lg);padding:20px;transform:translateX(-110%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:6px;overflow:auto}
+.drawer.is-open{pointer-events:auto}
+.drawer.is-open .drawer__scrim{opacity:1}
+.drawer.is-open .drawer__panel{transform:none}
+.drawer__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.drawer__top img{height:48px}
+.drawer__panel > a{font:700 26px/1.1 var(--display);letter-spacing:-.02em;padding:14px 6px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer__panel > a svg{width:20px;height:20px;color:var(--magenta)}
+.drawer__info{margin-top:auto;background:var(--blush);border-radius:var(--r-md);padding:18px;font-size:15px;color:var(--ink-2)}
+.drawer__info b{color:var(--ink);font-family:var(--display)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .cat{min-height:340px}
+  .nav a{padding:11px 11px;font-size:14.5px}
+}
+@media (max-width:1080px){
+  .nav{display:none}
+  .menu-btn{display:grid}
+  .header__bar{grid-template-columns:auto 1fr auto}
+  .logo{justify-self:center;grid-column:2}
+  .menu-btn{grid-column:1;grid-row:1}
+  .header__icons{grid-column:3}
+  .hero__frame{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}
+  .hero__copy{padding-bottom:28px}
+  .hero__side{border-radius:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+  .hero__wall{height:300px;align-self:auto;margin:0 0 26px;padding:0 20px;transform:rotate(-3deg) scale(1.08);grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(2,1fr);display:flex;flex-direction:column}
+  .hero__wall .col{flex-direction:row;animation-name:left;width:max-content}
+  .hero__wall .col:nth-child(2){animation-name:right}
+  .hero__wall .col:nth-child(3){display:none}
+  .hero__wall .badge{width:190px;flex:none}
+  .hero__wall .badge--stat strong{font-size:32px}
+  .hero__wall .badge--stat{padding:14px}
+  @keyframes left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  .story,.faq,.news{grid-template-columns:1fr}
+  .faq__side{position:static}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .reviews{grid-template-columns:1fr 1fr}
+  .reviews .review:last-child{grid-column:1/-1;min-height:0}
+  .trust{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .banner__tag{display:none}
+  .hero__foot{position:relative;padding:0 clamp(20px,5vw,72px) 26px}
+}
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .announce__bar{grid-template-columns:1fr;height:40px}
+  .announce__social,.announce__right{display:none}
+  .announce__text{min-width:0;font-size:12.5px}
+  .announce__msg{justify-content:center;gap:6px}
+  .page{margin:0 6px;border-radius:22px}
+  .header__bar{height:68px;gap:8px}
+  .logo img{height:46px}
+  .icon-btn{width:40px;height:40px}
+  .hide-sm{display:none}
+  .hero{padding:4px 0 0}
+  .hero .wrap{padding:0 6px}
+  .hero__frame{border-radius:22px}
+  .hero__copy{padding:30px 20px 22px;gap:20px}
+  .hero h1{font-size:clamp(40px,12.4vw,60px)}
+  .hero__lede{font-size:16px}
+  .finder__box{padding:6px 6px 6px 16px}
+  .finder__box input{padding:12px 8px;font-size:16px}
+  .finder__box button{padding:15px 16px}
+  .finder__box button .lbl{display:none}
+  .chips a:nth-of-type(n+4){display:none}
+  .hero__wall{height:250px;margin-bottom:22px}
+  .hero__wall .badge{width:150px}
+  .hero__foot{padding:0 20px 22px}
+  .hero__trust{gap:10px 16px;flex-wrap:wrap;font-size:13px}
+  .sec-head{flex-direction:column;align-items:flex-start;margin-bottom:24px}
+  .cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 6px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 72%;scroll-snap-align:start;min-height:330px}
+  .facts{grid-template-columns:1fr;gap:0;margin-top:32px}
+  .fact{display:flex;align-items:baseline;gap:16px;padding:14px 0}
+  .fact span{margin:0}
+  .banner{min-height:0}
+  .grid{grid-template-columns:1fr 1fr;gap:22px 10px}
+  .prod__media{border-radius:16px}
+  .prod__flag{top:10px;left:10px;font-size:11px;padding:5px 9px}
+  .prod__add{opacity:1;transform:none;right:10px;bottom:10px;width:40px;height:40px;min-width:0;padding:0}
+  .prod__add span{display:none}
+  .prod__title{font-size:15.5px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + var(--gut));padding-right:var(--gut);scrollbar-width:none}
+  .tab{white-space:nowrap;padding:11px 16px;font-size:14px}
+  .reviews{grid-template-columns:1fr}
+  .review{min-height:0;padding:24px}
+  .review blockquote{font-size:19px}
+  .band-zone{height:230px}
+  .band--b .band__item{font-size:20px}
+  .acc__body{padding-right:0}
+  .visit{grid-template-columns:96px 1fr}
+  .visit img{width:96px;height:96px}
+  .trust{grid-template-columns:1fr;gap:10px}
+  .trust__item{padding:18px}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+  .news input{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-needle" viewBox="0 0 24 24"><path d="M4 20 18 6"/><circle cx="19.5" cy="4.5" r="1.6"/><path d="M8 8c-3 1-4 4-2 6M12 4c4 2 5 8 1 12-2 2-5 3-8 2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5c0 1.5 1.3 2.5 2.7 2.5S9.3 11 9.3 9.5c0 1.5 1.3 2.5 2.7 2.5s2.7-1 2.7-2.5c0 1.5 1.3 2.5 2.6 2.5S20 11 20 9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+</svg>
+
+<!-- Announcement bar -->
+<div class="announce">
+  <div class="wrap announce__bar">
+    <div class="announce__social">
+      <a href="#" aria-label="Facebook"><svg class="i"><use href="#i-fb"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg class="i"><use href="#i-ig"/></svg></a>
+    </div>
+    <div class="announce__msg" data-ticker>
+      <button type="button" aria-label="Previous message" data-dir="-1"><svg class="i"><use href="#i-left"/></svg></button>
+      <p class="announce__text" aria-live="polite">Shop open <b>Mon–Thu 9–5</b> · Fri 9–3</p>
+      <button type="button" aria-label="Next message" data-dir="1"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+    <a class="announce__right" href="tel:01245214084"><svg class="i"><use href="#i-phone"/></svg>01245 214084</a>
+  </div>
+</div>
+
+<div class="page">
+  <!-- Header -->
+  <header class="header" data-header>
+    <div class="wrap header__bar">
+      <a class="logo" href="#top" aria-label="One Stop Schoolgear home"><img src="img/logo-oval.png" alt="One Stop Schoolgear" width="92" height="58"></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#finder" class="is-hot">Find your school</a>
+        <a href="#categories">Uniform basics</a>
+        <a href="#categories">Scouts &amp; Guides</a>
+        <a href="#shop">Best sellers</a>
+        <a href="#faq">Help</a>
+        <a href="#visit">Visit us</a>
+      </nav>
+      <div class="header__icons">
+        <a class="icon-btn hide-sm" href="#finder" aria-label="Search schools"><svg class="i"><use href="#i-search"/></svg></a>
+        <a class="icon-btn hide-sm" href="#" aria-label="Account"><svg class="i"><use href="#i-user"/></svg></a>
+        <a class="icon-btn" href="#" aria-label="Basket"><svg class="i"><use href="#i-bag"/></svg><span class="basket-count" data-count>0</span></a>
+      </div>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" data-menu-open><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero__frame">
+          <div class="hero__clip" aria-hidden="true"><div class="hero__ghost">One Stop</div></div>
+          <div class="hero__copy">
+            <span class="eyebrow"><i><svg class="i"><use href="#i-needle"/></svg></i>Embroidered in Chelmsford since 2008</span>
+            <h1 id="hero-h">Find your <em>school</em> uniform</h1>
+            <p class="hero__lede">Pick your school and see everything it wears, badge and all. Order online, collect from our Chelmsford shop or have it delivered.</p>
+            <div class="finder" id="finder" data-finder>
+              <form class="finder__box" role="search" action="https://www.onestopschoolgear.com/find-your-school" onsubmit="return false">
+                <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+                <label class="sr" for="school-q">School or club name</label>
+                <input id="school-q" type="search" autocomplete="off" placeholder="Type your school or club…" role="combobox" aria-expanded="false" aria-controls="school-list" aria-autocomplete="list">
+                <button type="submit"><span class="lbl">Find my school</span><svg class="i"><use href="#i-arrow"/></svg></button>
+              </form>
+              <ul class="finder__list" id="school-list" role="listbox"></ul>
+            </div>
+            <div class="chips">
+              <span>Popular:</span>
+              <a href="https://www.onestopschoolgear.com/perryfields-juniors">Perryfields Juniors</a>
+              <a href="https://www.onestopschoolgear.com/beehive-lane-primary">Beehive Lane</a>
+              <a href="https://www.onestopschoolgear.com/cchs">CCHS</a>
+              <a href="https://www.onestopschoolgear.com/find-your-school">All 50+ shops</a>
+            </div>
+          </div>
+          <div class="hero__side"><div class="hero__wall" aria-hidden="true" data-wall></div></div>
+          <div class="hero__foot">
+            <div class="hero__trust">
+              <span><svg class="i"><use href="#i-store"/></svg>Click &amp; collect</span>
+              <span><svg class="i"><use href="#i-truck"/></svg>Royal Mail or next-day courier</span>
+              <span><svg class="i"><use href="#i-return"/></svg>28-day returns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="sec" id="categories" aria-labelledby="cat-h" style="padding-top:clamp(44px,5vw,72px)">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><span class="kicker">Shop by category</span><h2 id="cat-h">Everything for the school run</h2></div>
+          <a class="link-arrow" href="https://www.onestopschoolgear.com/find-your-school">All schools <i><svg class="i"><use href="#i-arrow"/></svg></i></a>
+        </div>
+        <div class="cats">
+          <a class="cat cat--dark" href="https://www.onestopschoolgear.com/find-your-school">
+            <span class="cat__arrow"><svg class="i"><use href="#i-arrow"/></svg></span>
+            <div class="cat__media"><div class="mini-wall">
+              <img src="img/s-perryj.jpg" alt=""><img src="img/s-oaklands.jpg" alt=""><img src="img/s-beehive.jpg" alt="">
+              <img src="img/s-cathedral.jpg" alt=""><img src="img/s-kingsroad.jpg" alt=""><img src="img/s-maltese.jpg" alt="">
+              <img src="img/s-larkrise.jpg" alt=""><img src="img/s-tyrrells.jpg" alt=""><img src="img/s-springfield.jpg" alt="">
+            </div></div>
+            <h3>School shops<sup>50+</sup></h3>
+            <p>Every badge, colour and item your school asks for, in one place.</p>
+          </a>
+          <a class="cat" href="https://www.onestopschoolgear.com/basics">
+            <span class="cat__arrow"><svg class="i"><use href="#i-arrow"/></svg></span>
+            <div class="cat__media"><img src="img/b-blouse.jpg" alt="White long-sleeve school blouse"></div>
+            <h3>Uniform basics</h3>
+            <p>Plain polos, shirts, trousers, shorts and bags.</p>
+          </a>
+          <a class="cat" href="https://www.onestopschoolgear.com/scouting">
+            <span class="cat__arrow"><svg class="i"><use href="#i-arrow"/></svg></span>
+            <div class="cat__media"><img src="img/p-beavers-polo.jpg" alt="Beavers tipped polo shirt"></div>
+            <h3>Scouts</h3>
+            <p>Beavers, Cubs and Scouts uniform and badges.</p>
+          </a>
+          <a class="cat" href="https://www.onestopschoolgear.com/guiding">
+            <span class="cat__arrow"><svg class="i"><use href="#i-arrow"/></svg></span>
+            <div class="cat__media"><img src="img/cat-guiding.jpg" alt="Brownies T-shirt" class="cover"></div>
+            <h3>Guides</h3>
+            <p>Rainbows, Brownies and Guides uniform.</p>
+          </a>
+          <a class="cat" href="https://www.onestopschoolgear.com/maldon-gymnastics">
+            <span class="cat__arrow"><svg class="i"><use href="#i-arrow"/></svg></span>
+            <div class="cat__media"><img src="img/m-bundle.jpg" alt="Maldon Gymnastics Club hoodie, T-shirt and leggings"></div>
+            <h3>Clubs &amp; dance</h3>
+            <p>Maldon Gymnastics, New Hall Dance and more.</p>
+          </a>
+          <a class="cat" href="https://www.onestopschoolgear.com/basics">
+            <span class="cat__arrow"><svg class="i"><use href="#i-arrow"/></svg></span>
+            <div class="cat__media"><img src="img/b-infant-rucksack.jpg" alt="Green infant rucksack with water bottle"></div>
+            <h3>Bags &amp; extras</h3>
+            <p>Book bags, rucksacks, name tapes and hi-vis.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rich text -->
+    <section class="sec" id="story" aria-labelledby="story-h">
+      <div class="wrap">
+        <div class="story">
+          <div>
+            <span class="kicker">Our Chelmsford workroom</span>
+            <h2 id="story-h">Every badge stitched <u>in-house<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C50 4 140 3 197 11"/></svg></u>, right here in Essex</h2>
+          </div>
+          <div class="story__body">
+            <p>We started with one school, Perryfields Juniors, in 2008. Today we dress pupils at more than 50 schools and clubs, and we still embroider and print every badge ourselves at our shop on Beehive Lane.</p>
+            <a class="btn btn--outline" href="https://www.onestopschoolgear.com/about-us">Our story <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="facts">
+          <div class="fact"><strong>2008</strong><span>Our first school, Perryfields Juniors</span></div>
+          <div class="fact"><strong>50+</strong><span>School and club shops online</span></div>
+          <div class="fact"><strong>100%</strong><span>Embroidery and print done in-house</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner -->
+    <section class="sec" aria-labelledby="banner-h">
+      <div class="wrap">
+        <div class="banner">
+          <span class="kicker">Back to school</span>
+          <h2 id="banner-h">Ready for September?</h2>
+          <p>Order early, try it on in store with no appointment, and we'll call you the moment your order is ready to collect.</p>
+          <a class="btn btn--ink" href="#finder">Find your school <svg class="i"><use href="#i-arrow"/></svg></a>
+          <img class="banner__img" src="img/hero-perryfields-lineup.jpg" alt="Perryfields uniform: cap, jumper, blazer, polo shirt, rucksack and book bag, all with the embroidered Perryfields badge" width="2400" height="500">
+          <span class="banner__tag banner__tag--a"><i><svg class="i"><use href="#i-check"/></svg></i>School badge embroidered</span>
+          <span class="banner__tag banner__tag--b"><i><svg class="i"><use href="#i-check"/></svg></i>Matching bags</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="sec" id="shop" aria-labelledby="shop-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><span class="kicker">Best sellers</span><h2 id="shop-h">Parents' favourites</h2></div>
+          <div class="tabs" role="tablist" aria-label="Product groups">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="g-perry" id="t-perry">Perryfields Juniors</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="g-basics" id="t-basics" tabindex="-1">Uniform basics</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="g-scouts" id="t-scouts" tabindex="-1">Scout uniform</button>
+          </div>
+        </div>
+        <div class="grid" id="g-perry" role="tabpanel" aria-labelledby="t-perry" data-products="perry"></div>
+        <div class="grid" id="g-basics" role="tabpanel" aria-labelledby="t-basics" data-products="basics" hidden></div>
+        <div class="grid" id="g-scouts" role="tabpanel" aria-labelledby="t-scouts" data-products="scouts" hidden></div>
+        <div class="grid-foot"><a class="btn btn--outline" href="https://www.onestopschoolgear.com/find-your-school" data-viewall>Shop Perryfields Juniors <svg class="i"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Embroidered in Chelmsford <b>✺</b> Click &amp; collect <b>✺</b> Try on in store <b>✺</b></span>
+        <span>Embroidered in Chelmsford <b>✺</b> Click &amp; collect <b>✺</b> Try on in store <b>✺</b></span>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <section class="sec" aria-labelledby="rev-h" style="padding-top:clamp(48px,6vw,80px)">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="kicker">Reviews</span><h2 id="rev-h">Loved by local parents</h2>
+            <span class="sample-note"><svg class="i"><use href="#i-info"/></svg>Sample reviews for the design. Swap in real Google reviews before launch.</span>
+          </div>
+          <a class="link-arrow" href="#">Read more reviews <i><svg class="i"><use href="#i-arrow"/></svg></i></a>
+        </div>
+        <div class="reviews">
+          <figure class="review">
+            <div class="stars" aria-label="5 out of 5"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div>
+            <blockquote>“Popped in to try sizes without booking, ordered online that evening and collected two days later. So easy before term starts.”</blockquote>
+            <figcaption class="review__who"><i>S</i><div><b>Sample parent</b><span>Perryfields Juniors</span></div></figcaption>
+          </figure>
+          <figure class="review review--magenta">
+            <div class="stars" aria-label="5 out of 5"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div>
+            <blockquote>“The embroidery is lovely and it lasts. Our jumpers have been through two children and the badges still look new.”</blockquote>
+            <figcaption class="review__who"><i>S</i><div><b>Sample parent</b><span>Beehive Lane Primary</span></div></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="stars" aria-label="5 out of 5"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></div>
+            <blockquote>“Friendly local shop. They swapped a size in store with no fuss and had my son's Cubs kit ready the same week.”</blockquote>
+            <figcaption class="review__who"><i>S</i><div><b>Sample parent</b><span>Cubs, Chelmsford</span></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badge bands -->
+    <div class="band-zone" aria-hidden="true">
+      <div class="band band--b"><div class="band__track" data-band-words></div></div>
+      <div class="band band--a"><div class="band__track" data-band-badges></div></div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq" aria-labelledby="faq-h" style="padding-top:clamp(48px,6vw,80px)">
+      <div class="wrap faq">
+        <div class="faq__side" id="visit">
+          <div><span class="kicker">Help</span><h2 class="h2" id="faq-h">Questions parents ask</h2></div>
+          <p>Can't see your answer? Call the shop or pop in. We're happy to help with sizes, orders and returns.</p>
+          <div class="visit">
+            <img src="img/shop-chalkboard.jpg" alt="Opening hours board in the One Stop Schoolgear shop">
+            <div>
+              <b>Visit the shop</b>
+              <span>Unit 3b Beehive Business Centre, Beehive Lane, Chelmsford CM2 9TE</span>
+              <span>Mon–Thu 9am–5pm · Fri 9am–3pm</span>
+              <span><a href="tel:01245214084">01245 214084</a></span>
+            </div>
+          </div>
+        </div>
+        <div class="acc">
+          <details open>
+            <summary>Do I need an appointment to try uniform on?<i><svg class="i"><use href="#i-plus"/></svg></i></summary>
+            <div class="acc__body">No. Just come to the shop during opening hours and try on whatever you need. We're open Monday to Thursday 9am to 5pm and Friday 9am to 3pm.</div>
+          </details>
+          <details>
+            <summary>How long does delivery take?<i><svg class="i"><use href="#i-plus"/></svg></i></summary>
+            <div class="acc__body">Choose Royal Mail (allow about 3 days) or APC Overnight courier (allow about 2 days) at checkout.</div>
+          </details>
+          <details>
+            <summary>How does click and collect work?<i><svg class="i"><use href="#i-plus"/></svg></i></summary>
+            <div class="acc__body">Order online and choose collection. We'll call you when your order is ready, then pick it up from our shop on Beehive Lane, Chelmsford.</div>
+          </details>
+          <details>
+            <summary>What is your returns policy?<i><svg class="i"><use href="#i-plus"/></svg></i></summary>
+            <div class="acc__body">You can return items within 28 working days in their original condition. Exchanges can be done in store.</div>
+          </details>
+          <details>
+            <summary>Can I return personalised or embroidered items?<i><svg class="i"><use href="#i-plus"/></svg></i></summary>
+            <div class="acc__body">Items personalised for you, such as name printing, can't be returned unless they're faulty. Please check sizes before ordering, or try them on in store first.</div>
+          </details>
+          <details>
+            <summary>Why are coats, fleeces and caps made to order?<i><svg class="i"><use href="#i-plus"/></svg></i></summary>
+            <div class="acc__body">We embroider these when you order, so please allow around 2 weeks before they're ready.</div>
+          </details>
+          <details>
+            <summary>My school isn't listed. Can you supply us?<i><svg class="i"><use href="#i-plus"/></svg></i></summary>
+            <div class="acc__body">We'd love to hear from you. Schools, nurseries and clubs can email <a href="mailto:info@onestopschoolgear.com">info@onestopschoolgear.com</a> or call 01245 214084 to talk about setting up a uniform shop.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust row -->
+    <section class="wrap trust" aria-label="Why shop with us">
+      <div class="trust__item"><i><svg class="i"><use href="#i-needle"/></svg></i><div><b>Embroidered in-house</b><span>Every badge stitched at our Chelmsford shop.</span></div></div>
+      <div class="trust__item"><i><svg class="i"><use href="#i-truck"/></svg></i><div><b>Fast delivery</b><span>Royal Mail in about 3 days, courier in about 2.</span></div></div>
+      <div class="trust__item"><i><svg class="i"><use href="#i-store"/></svg></i><div><b>Click &amp; collect</b><span>We'll call you as soon as it's ready.</span></div></div>
+      <div class="trust__item"><i><svg class="i"><use href="#i-return"/></svg></i><div><b>Easy returns</b><span>28 working days, or exchange in store.</span></div></div>
+    </section>
+  </main>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="news" data-news>
+      <h2>Stay in the loop for <span>back to school.</span></h2>
+      <div>
+        <p>New school shops, uniform reminders before each term and shop opening times over the holidays. No spam, ever.</p>
+        <form novalidate>
+          <label class="sr" for="news-email">Email address</label>
+          <input id="news-email" type="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe"><svg class="i"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="news__ok" role="status">Thanks! You're on the list. We'll be in touch before next term.</div>
+        <small>By subscribing you agree to receive emails from One Stop Schoolgear. Unsubscribe any time.</small>
+      </div>
+    </div>
+    <div class="foot-grid">
+      <div>
+        <a class="foot-logo" href="#top"><img src="img/logo-oval.png" alt="One Stop Schoolgear"></a>
+        <a class="foot-big" href="tel:01245214084">01245 214084</a>
+        <a class="foot-mail" href="mailto:info@onestopschoolgear.com">info@onestopschoolgear.com</a>
+        <p class="foot-addr">Unit 3b Beehive Business Centre, Beehive Lane,<br>Chelmsford, Essex CM2 9TE</p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="https://www.onestopschoolgear.com/find-your-school">Find your school</a></li>
+          <li><a href="https://www.onestopschoolgear.com/basics">Uniform basics</a></li>
+          <li><a href="https://www.onestopschoolgear.com/scouting">Scouting</a></li>
+          <li><a href="https://www.onestopschoolgear.com/guiding">Guiding</a></li>
+          <li><a href="https://www.onestopschoolgear.com/maldon-gymnastics">Clubs &amp; dance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="https://www.onestopschoolgear.com/how-to-buy">How to buy</a></li>
+          <li><a href="#faq">Delivery</a></li>
+          <li><a href="#faq">Returns &amp; exchanges</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="mailto:info@onestopschoolgear.com">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Opening hours</h3>
+        <ul>
+          <li>Mon–Thu 9am–5pm</li>
+          <li>Friday 9am–3pm</li>
+          <li>Sat &amp; Sun closed</li>
+          <li><a href="https://www.onestopschoolgear.com/about-us">About us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 One Stop Schoolgear, part of One Stop Scouting Ltd.</span>
+      <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile drawer -->
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__scrim" data-menu-close></div>
+  <div class="drawer__panel" role="dialog" aria-label="Menu">
+    <div class="drawer__top"><img src="img/logo-oval.png" alt="One Stop Schoolgear"><button class="icon-btn" type="button" aria-label="Close menu" data-menu-close><svg class="i"><use href="#i-close"/></svg></button></div>
+    <a href="#finder" data-menu-close>Find your school <svg class="i"><use href="#i-arrow"/></svg></a>
+    <a href="#categories" data-menu-close>Uniform basics <svg class="i"><use href="#i-arrow"/></svg></a>
+    <a href="#categories" data-menu-close>Scouts &amp; Guides <svg class="i"><use href="#i-arrow"/></svg></a>
+    <a href="#shop" data-menu-close>Best sellers <svg class="i"><use href="#i-arrow"/></svg></a>
+    <a href="#faq" data-menu-close>Help &amp; FAQs <svg class="i"><use href="#i-arrow"/></svg></a>
+    <div class="drawer__info"><b>Visit the shop</b><br>Beehive Lane, Chelmsford CM2 9TE<br>Mon–Thu 9–5 · Fri 9–3<br><a href="tel:01245214084"><b>01245 214084</b></a></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const BASE = 'https://www.onestopschoolgear.com/';
+  const S = [["St. Michael's Church","st-michaels-church"],["Beehive Lane Primary","beehive-lane-primary"],["Billericay Operatic Society","billericay-operatic-society"],["Broomfield Primary","broomfield-primary"],["Cathedral School","cathedral-school"],["CCHS","cchs"],["Danbury Park","danbury-park"],["Danbury Players","danbury-players"],["Fleckney C of E Primary","fleckney-c-of-e-primary"],["Fleckney School Association","fleckney-school-association"],["Ford End Primary","ford-end-primary"],["Galleywood Infants","galleywood-infants"],["Great Easton Primary School","great-easton-primary-school"],["Great Leighs Primary","great-leighs-primary"],["Hawthorns Connect","hawthorns-connect"],["High Ongar Primary","high-ongar-primary"],["Ingatestone and Fryerning","ingatestone-and-fryerning"],["Kings Road Primary","kings-road-primary"],["Larkrise Primary","larkrise-primary"],["Lawford Mead Primary","lawford-mead-primary"],["Little Waltham Primary","little-waltham-primary"],["Maltese Road Primary","maltese-road-primary"],["Margaretting Primary School","margaretting-primary-school"],["Meadgate Primary","meadgate-primary"],["Meadowdale Primary","meadowdale-primary"],["Mildmay Primary","mildmay-primary"],["Moulsham Infants","moulsham-infants-school"],["Moulsham Juniors","moulsham-junior-school"],["New Hall School Drama","new-hall-school---drama"],["New Hall Dance","new-hall-school---dance"],["Oaklands Infants","oaklands-infants"],["Perryfields Infants","perryfields-infants"],["Perryfields Juniors","perryfields-juniors"],["Priory Primary School","priory-primary-school"],["Roxwell CE Primary School","roxwell-ce-primary-school"],["Sir Geoff Hurst Academy","sir-geoff-hurst-academy"],["Springers","springers"],["Springfield Primary","springfield-primary"],["St Michael's Juniors","st-michaels-juniors"],["St Peter's Primary","st-peters-primary"],["St Pius X Catholic Primary","st-pius-x-catholic-primary"],["Stagecoach","stagecoach"],["Tanglewood Nursery","tanglewood-nursery"],["The Flitch Green Academy","the-flitch-green-academy"],["The Hawthorns","the-hawthorns"],["The Tyrrells","the-tyrrells"],["Trinity Music and Drama","trintiy-music-drama"],["Trinity Road Primary","trinity-road-primary"],["Welford, Sibbertoft and Sulby","welford-sibbertoft-sulby"],["Westlands Community Primary","westlands-community-primary"],["Writtle Infant School","writtle-infant-school"],["Writtle Junior School","writtle-junior-school"],["Maldon Gymnastics Club","maldon-gymnastics"]];
+  // badge images we have, by slug
+  const B = {"perryfields-juniors":"img/s-perryj.jpg","perryfields-infants":"img/s-perryi.jpg","beehive-lane-primary":"img/s-beehive.jpg","great-leighs-primary":"img/s-greatleighs.jpg","kings-road-primary":"img/s-kingsroad.jpg","maltese-road-primary":"img/s-maltese.jpg","the-tyrrells":"img/s-tyrrells.jpg","meadgate-primary":"img/s-meadgate.jpg","springfield-primary":"img/s-springfield.jpg","cchs":"img/s-cchs.jpg","oaklands-infants":"img/s-oaklands.jpg","westlands-community-primary":"img/s-westlands.jpg","mildmay-primary":"img/s-mildmay.jpg","danbury-park":"img/s-danburypark.jpg","galleywood-infants":"img/s-galleywood.jpg","st-pius-x-catholic-primary":"img/s-stpius.jpg","sir-geoff-hurst-academy":"img/s-sgh.jpg","cathedral-school":"img/s-cathedral.jpg","writtle-junior-school":"img/s-writtlej.jpg","larkrise-primary":"img/s-larkrise.jpg","the-flitch-green-academy":"img/s-flitch.jpg","moulsham-junior-school":"img/s-moulshamj.jpg","st-michaels-juniors":"img/s-stmichaels.jpg","broomfield-primary":"img/s-broomfield.jpg"};
+  const nameOf = Object.fromEntries(S.map(([n, s]) => [s, n]));
+  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ----- hero badge wall ----- */
+  const wall = document.querySelector('[data-wall]');
+  const slugs = Object.keys(B);
+  const tile = s => `<a class="badge" href="${BASE + s}" tabindex="-1"><img src="${B[s]}" alt="" loading="lazy"><b>${esc(nameOf[s])}</b></a>`;
+  const extras = [
+    `<div class="badge badge--stat"><strong>50+</strong><b>schools &amp; clubs across Essex</b></div>`,
+    `<div class="badge badge--line"><img src="img/p-jumper.jpg" alt="" style="aspect-ratio:1/1;object-fit:contain;padding:14px"></div>`,
+    `<div class="badge badge--stat badge--ink"><strong>2008</strong><b>stitching badges in Chelmsford</b></div>`
+  ];
+  [0, 1, 2].forEach(c => {
+    const mine = slugs.filter((_, i) => i % 3 === c);
+    const items = mine.map(tile);
+    items.splice(2, 0, extras[c]);
+    const html = items.join('');
+    wall.insertAdjacentHTML('beforeend', `<div class="col">${html}${html}</div>`);
+  });
+
+  /* ----- school finder ----- */
+  const box = document.querySelector('[data-finder]');
+  const q = box.querySelector('input'), list = box.querySelector('ul');
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+  let active = -1, results = [];
+  const hl = (name, term) => {
+    if (!term) return esc(name);
+    const i = norm(name).indexOf(term);
+    if (i < 0) return esc(name);
+    // norm removes punctuation; map by walking the original string
+    let k = 0, start = -1, end = -1;
+    for (let j = 0; j < name.length; j++) {
+      if (/[a-z0-9 ]/i.test(name[j])) { if (k === i) start = j; k++; if (k === i + term.length) { end = j + 1; break; } }
+    }
+    if (start < 0 || end < 0) return esc(name);
+    return esc(name.slice(0, start)) + '<mark>' + esc(name.slice(start, end)) + '</mark>' + esc(name.slice(end));
+  };
+  const render = () => {
+    const term = norm(q.value.trim());
+    if (!term) { results = []; close(); return; }
+    const words = n => norm(n).split(' ');
+    results = S.filter(([n]) => words(n).some(w => w.startsWith(term)) || norm(n).startsWith(term));
+    if (results.length < 6) results = results.concat(S.filter(([n]) => norm(n).includes(term) && !results.some(r => r[0] === n)));
+    results = results.slice(0, 7);
+    active = -1;
+    list.innerHTML = results.length ? results.map(([n, s], i) =>
+      `<li role="option" id="opt-${i}"><a href="${BASE + s}">${B[s] ? `<img class="thumb" src="${B[s]}" alt="">` : `<span class="thumb--none">${esc(n.replace(/^(The|St\.?) /,'').slice(0,2).toUpperCase())}</span>`}<span>${hl(n, term)}</span><span class="go">Shop now →</span></a></li>`).join('')
+      : `<li class="finder__empty">No school called “${esc(q.value.trim())}” yet. <a href="mailto:info@onestopschoolgear.com">Ask us to add it</a> or <a href="${BASE}find-your-school">browse all shops</a>.</li>`;
+    box.classList.add('is-open'); q.setAttribute('aria-expanded', 'true');
+  };
+  const close = () => { box.classList.remove('is-open'); q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); };
+  const mark = () => {
+    list.querySelectorAll('a').forEach((a, i) => a.classList.toggle('is-active', i === active));
+    if (active >= 0) q.setAttribute('aria-activedescendant', 'opt-' + active);
+  };
+  q.addEventListener('input', render);
+  q.addEventListener('focus', () => { if (q.value.trim()) render(); });
+  q.addEventListener('keydown', e => {
+    if (!results.length) return;
+    if (e.key === 'ArrowDown') { active = (active + 1) % results.length; mark(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { active = (active - 1 + results.length) % results.length; mark(); e.preventDefault(); }
+    else if (e.key === 'Escape') close();
+  });
+  box.querySelector('form').addEventListener('submit', () => {
+    const pick = results[Math.max(active, 0)];
+    if (pick && q.value.trim()) location.href = BASE + pick[1];
+    else if (!q.value.trim()) { q.focus(); }
+  });
+  document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
+
+  /* ----- announcement ticker ----- */
+  const msgs = ['Shop open <b>Mon–Thu 9–5</b> · Fri 9–3', '<b>Click &amp; collect</b>: we call you when it’s ready', 'Try uniform on in store, <b>no appointment needed</b>', 'Coats, fleeces &amp; caps made to order in <b>about 2 weeks</b>'];
+  const tick = document.querySelector('[data-ticker]'), tickText = tick.querySelector('p');
+  let m = 0;
+  const show = d => { m = (m + d + msgs.length) % msgs.length; tickText.innerHTML = msgs[m]; };
+  tick.querySelectorAll('button').forEach(b => b.addEventListener('click', () => show(+b.dataset.dir)));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => show(1), 5000);
+
+  /* ----- products ----- */
+  const P = {
+    perry: { vendor: 'Perryfields Juniors', link: BASE + 'perryfields-juniors', label: 'Shop Perryfields Juniors', items: [
+      ['V-neck jumper', 17.50, 'img/p-jumper.jpg', 'Embroidered', ['#5b1a2a']],
+      ['Blazer, maroon', 34.00, 'img/p-blazer.jpg', 'Embroidered', ['#6e2b33']],
+      ['Polo shirt', 8.70, 'img/p-polo.jpg', 'Embroidered', ['#8c1c3a']],
+      ['PE T-shirt', 5.00, 'img/p-pe.jpg', '', ['#ffffff','#8c1c3a']],
+      ['Junior rucksack, red', 15.50, 'img/p-rucksack.jpg', 'Embroidered', ['#c8102e']],
+      ['Baseball cap', 6.00, 'img/p-cap.jpg', 'Made to order', ['#7a1f3d']],
+      ['Premium book bag', 9.50, 'img/p-bookbag.jpg', '', ['#d0141f']],
+      ['PE jogging bottoms', 10.00, 'img/p-joggers.jpg', '', ['#2b2b2b']]
+    ]},
+    basics: { vendor: 'Uniform basics', link: BASE + 'basics', label: 'Shop all basics', items: [
+      ['Plain polo shirt', 6.70, 'img/b-polos.jpg', 'From', ['#ffffff','#1f3a93','#c8102e','#0b6e3b']],
+      ['Long-sleeve blouse, twin pack', 13.00, 'img/b-blouse.jpg', 'Twin pack', ['#ffffff']],
+      ['Shorts, grey', 11.20, 'img/b-shorts.jpg', '', ['#6b6b6b']],
+      ['Infant rucksack, plain', 12.00, 'img/b-infant-rucksack.jpg', 'From', ['#0b5a2e','#1f3a93','#c8102e','#222']]
+    ]},
+    scouts: { vendor: 'Scouting', link: BASE + 'scouting', label: 'Shop all Scouting', items: [
+      ['Beavers tipped polo', 15.00, 'img/p-beavers-polo.jpg', 'Beavers', ['#1aa3d6']],
+      ['Cubs tipped sweatshirt', 18.00, 'img/p-cubs-sweat.jpg', 'Cubs', ['#0e4d3a']],
+      ['Scout long-sleeve shirt', 25.00, 'img/p-scout-shirt.jpg', 'Scouts', ['#0f5560']],
+      ['Activity trousers, youth', 18.00, 'img/p-activity-trousers.jpg', 'Scouts', ['#1c2440']],
+    ]}
+  };
+  document.querySelectorAll('[data-products]').forEach(g => {
+    const set = P[g.dataset.products];
+    g.innerHTML = set.items.map(([t, p, img, flag, sw]) => {
+      const from = flag === 'From';
+      const f = flag && !from ? `<span class="prod__flag${flag === 'Made to order' ? ' prod__flag--orange' : ''}"><i></i>${esc(flag)}</span>` : '';
+      return `<article class="prod"><div class="prod__media">${f}<a class="prod__img" href="${set.link}" tabindex="-1"><img src="${img}" alt="${esc(t)}" loading="lazy"${img.includes("b-polos") ? ' class="full"' : ''}></a>
+        <button class="prod__add" type="button" aria-label="Add ${esc(t)} to basket" data-add><svg class="i"><use href="#i-plus"/></svg><span>Quick add</span></button></div>
+        <div class="prod__meta"><span class="prod__vendor">${esc(set.vendor)}</span><a class="prod__title" href="${set.link}">${esc(t)}</a>
+        <div class="prod__row"><span class="prod__price">${from ? '<small>from</small>' : ''}£${p.toFixed(2)}</span><span class="swatches">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span></div></div></article>`;
+    }).join('');
+  });
+  const tabs = [...document.querySelectorAll('[role="tab"]')], viewAll = document.querySelector('[data-viewall]');
+  const pick = t => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    const set = P[document.getElementById(t.getAttribute('aria-controls')).dataset.products];
+    viewAll.href = set.link; viewAll.firstChild.textContent = set.label + ' ';
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n); } });
+  });
+  const count = document.querySelector('[data-count]'); let n = 0;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]'); if (!b) return;
+    n++; count.textContent = n; count.classList.add('bump'); setTimeout(() => count.classList.remove('bump'), 250);
+    b.classList.add('is-added'); b.querySelector('use').setAttribute('href', '#i-check');
+    setTimeout(() => { b.classList.remove('is-added'); b.querySelector('use').setAttribute('href', '#i-plus'); }, 1400);
+  });
+
+  /* ----- bands ----- */
+  const bb = slugs.map(s => `<span class="band__item"><img src="${B[s]}" alt="">${esc(nameOf[s])}</span>`).join('');
+  document.querySelector('[data-band-badges]').innerHTML = bb + bb;
+  const words = ['Find your school', 'Embroidered in-house', 'Click & collect', 'Try on in store', 'Chelmsford since 2008'];
+  const bw = words.map(w => `<span class="band__item">${esc(w)}<svg class="i"><use href="#i-spark"/></svg></span>`).join('');
+  document.querySelector('[data-band-words]').innerHTML = bw + bw + bw;
+
+  /* ----- header, drawer, newsletter ----- */
+  const header = document.querySelector('[data-header]');
+  addEventListener('scroll', () => header.classList.toggle('is-stuck', scrollY > 60), { passive: true });
+  const drawer = document.querySelector('[data-drawer]'), openBtn = document.querySelector('[data-menu-open]');
+  const setDrawer = on => { drawer.classList.toggle('is-open', on); drawer.setAttribute('aria-hidden', !on); openBtn.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; };
+  openBtn.addEventListener('click', () => setDrawer(true));
+  drawer.querySelectorAll('[data-menu-close]').forEach(el => el.addEventListener('click', () => setDrawer(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+  const news = document.querySelector('[data-news]');
+  news.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = news.querySelector('input');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value)) { inp.focus(); inp.setAttribute('aria-invalid', 'true'); inp.placeholder = 'Please enter a valid email'; inp.value = ''; return; }
+    news.classList.add('is-done');
+  });
+})();
+</script>
+</body>
+</html>
